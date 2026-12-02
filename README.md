@@ -219,3 +219,79 @@ Executed an enumeration loop over the DataLoader to actively fetch and validate 
 
 [Open Day 11 -- Transfer Learning & Data Augmentation](https://colab.research.google.com/drive/1pR_K-yJAyLR3Ja5v88WuSkmwxXRwIa6i?usp=sharing)
 
+
+---
+
+### 4. Phase 4: Object Detection & Yield (Days 13 to 15)
+
+**Phase objective:** Understand the fundamentals of object detection in agricultural environments, including bounding box representation, Intersection over Union (IoU), Non-Maximum Suppression (NMS), and one-stage YOLO architectures. Progress from manually simulated detections to pretrained YOLOv8 inference on real agricultural images and videos.
+
+---
+
+#### Day 13 -- Bounding Box Foundations
+
+**Task:** Implement a PyTorch-based Intersection over Union (IoU) function to evaluate the overlap between ground-truth and predicted bounding boxes using manually created apple annotations.
+
+**Methodology and work completed:**
+1. Created five manually defined ground-truth apple bounding boxes using the `[x1, y1, x2, y2]` coordinate format.
+2. Generated five simulated predicted bounding boxes representing perfect, shifted, partial, and non-overlapping detections.
+3. Implemented an IoU calculation function using PyTorch tensors.
+4. Calculated intersection width and height using `torch.clamp(min=0)` to prevent negative intersection areas for non-overlapping boxes.
+5. Computed intersection area, union area, and the final IoU score for each ground-truth and predicted box pair.
+6. Applied an IoU threshold of 0.5 to distinguish successful detections from incorrect predictions.
+7. Visualized ground-truth boxes in green and predicted boxes in red using Matplotlib.
+
+**Observation:** The IoU implementation successfully evaluated all five simulated apple detections. The resulting IoU scores were 0.8100, 0.6807, 0.1429, 1.0000, and 0.0000. Three out of five predictions met the 0.5 IoU threshold, resulting in a simulated detection accuracy of 60%.
+
+**Google Colab notebook:**
+
+[Open Day 13 -- Bounding Box Foundations](https://colab.research.google.com/drive/1OkbvldBe-E4_oCVHAndcAYReKqjpfcZa?usp=sharing)
+
+---
+
+#### Day 14 -- One-Stage Object Detectors & Non-Maximum Suppression
+
+**Task:** Implement Non-Maximum Suppression (NMS) from scratch to eliminate redundant overlapping bounding box predictions using confidence scores and IoU thresholds.
+
+**Methodology and work completed:**
+1. Created six simulated weed detection bounding boxes with corresponding confidence scores.
+2. Reused the IoU calculation from Day 13 to measure the overlap between candidate detections.
+3. Implemented the NMS algorithm using confidence-based sorting to prioritize the highest-scoring prediction.
+4. Iteratively selected the highest-confidence bounding box and calculated its IoU against the remaining candidates.
+5. Suppressed redundant predictions whose IoU exceeded the configured threshold of 0.5.
+6. Visualized the original detections and the retained bounding boxes before and after NMS.
+7. Experimented with multiple IoU thresholds (0.3, 0.5, and 0.7) to understand their effect on duplicate suppression.
+
+**Observation:** The NMS implementation successfully reduced six simulated bounding box predictions to three retained detections at an IoU threshold of 0.5. The retained predictions corresponded to the highest-confidence boxes with indices `[0, 3, 5]` and confidence scores `[0.95, 0.92, 0.88]`. This demonstrated how confidence-based filtering and IoU suppression remove redundant detections while preserving distinct objects.
+
+**Google Colab notebook:**
+
+[Open Day 14 -- One-Stage Object Detectors & NMS](https://colab.research.google.com/drive/15K7UGdqiP9SSDUa646OTbRU3MKcOHOEh?usp=sharing)
+
+---
+
+#### Day 15 -- The Ultralytics Framework on T4
+
+**Task:** Explore the Ultralytics framework by loading pretrained YOLOv8n COCO weights and performing object detection on agricultural images and videos.
+
+**Methodology and work completed:**
+1. Installed the Ultralytics framework and imported the YOLO interface.
+2. Loaded the pretrained `yolov8n.pt` model, containing 80 COCO object categories.
+3. Uploaded an agricultural farm photograph containing a farmer, cattle, and farm machinery.
+4. Executed YOLOv8 inference to generate bounding boxes, predicted class labels, and confidence scores.
+5. Detected objects in the farm photograph, including cows, a person, and a truck.
+6. Visualized the predicted bounding boxes and confidence scores using the Ultralytics result plotting interface.
+7. Uploaded a farm video containing 319 frames and executed frame-by-frame object detection.
+8. Generated annotated video output containing detected objects such as cows, sheep, trucks, and people.
+9. Saved the processed video inference results to the Colab output directory.
+
+**Observation:** The pretrained YOLOv8n model successfully performed object detection on both agricultural image and video inputs. Image inference identified two cows, one person, and one truck in the uploaded farm photograph. Video inference processed all 319 frames and generated annotated detection results, demonstrating the application of one-stage object detection to agricultural visual data.
+
+**Execution note:** The recorded notebook used CPU inference (`CUDA available: False`) rather than the T4 GPU. The inference workflow completed successfully, but GPU acceleration was not active in that recorded run.
+
+**Google Colab notebook:**
+
+[Open Day 15 -- The Ultralytics Framework](https://colab.research.google.com/drive/1wl9db2YnbGVPix5bFjzpPYRLX79Mwcn4?usp=sharing)
+
+---
+
