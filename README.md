@@ -219,6 +219,14 @@ Executed an enumeration loop over the DataLoader to actively fetch and validate 
 
 [Open Day 11 -- Transfer Learning & Data Augmentation](https://colab.research.google.com/drive/1pR_K-yJAyLR3Ja5v88WuSkmwxXRwIa6i?usp=sharing)
 
+## Day 12 -- Imbalanced Data & Advanced Metrics
+
+**Task**: Address extreme class imbalance in agricultural datasets by implementing dynamically weighted loss functions to prioritize rare-class recall.
+
+**Methodology and work completed**:Simulated a heavily imbalanced PyTorch tensor dataset representing 980 majority-class samples (Healthy Leaves) and 20 minority-class samples (Diseased Leaves).Utilized torch.bincount to dynamically calculate the frequency of each class within the training label distribution.Computed inverse-frequency weights using the standard normalization formula (total_samples / (num_classes * class_count)) to assign a mathematically proportional penalty to each class.Initialized nn.CrossEntropyLoss(weight=w.float().to(dev)), injecting the computed tensor directly into the criterion to override standard uniform loss scaling.Observation: The dynamic weighting logic successfully penalized errors on the minority class. While a standard loss function would allow a neural network to achieve 98% false accuracy by strictly predicting "Healthy," the weighted CrossEntropyLoss assigned a massive 25.0 multiplier to the "Diseased" class errors. This forces the optimization engine to actively map features of the rare crop disease rather than relying on statistical brute force.   
+**Google Colab notebook**:[Open Day 12 -- Imbalanced Data & Advanced Metrics]((https://colab.research.google.com/drive/1SXtvWt9VtGllcxrB3ZV_E6CnXOqS2KUm?usp=sharing))
+
+
 
 ---
 
@@ -293,5 +301,18 @@ Executed an enumeration loop over the DataLoader to actively fetch and validate 
 
 [Open Day 15 -- The Ultralytics Framework](https://colab.research.google.com/drive/1wl9db2YnbGVPix5bFjzpPYRLX79Mwcn4?usp=sharing)
 
----
+## Day 16 -- Custom Ag Object Detection
+**Task**: Fine-tune a pre-trained YOLOv8 model on a custom agricultural dataset and estimate crop yield by programmatically counting localized bounding boxes.
+**Methodology and work completed**:
+1. Programmatically constructed a localized YOLO-format directory structure (images/train and labels/train) and synthesized a mock image/annotation pair to validate the training pipeline without memory-heavy dataset downloads.
+2. Engineered a data.yaml configuration file to map the local dataset paths and define the custom target classes (names: ['fruit']) for the Ultralytics engine.
+3. Instantiated the pre-trained yolov8n.pt (Nano) architecture and initiated custom fine-tuning via m.train() over 20 epochs at a 640x640 resolution.
+4. Executed model inference (m.predict()) on unseen test images and extracted the length of the resultant bounding box array (len(results[0].boxes)) to act as a programmatic yield proxy.
+
+**Observation**: The Ultralytics YOLOv8 framework successfully utilized the data.yaml map to override its default COCO classes and learn the custom agricultural target. The programmatic extraction of the bounding box count provides a scalable, automated proxy for estimating physical crop yield. However, because computer vision models cannot detect heavily occluded targets, these proxy counts must be treated as baseline estimates requiring physical harvest calibration
+**Google Colab notebook**:
+[Open Day 16 -- Custom Ag Object Detection](https://colab.research.google.com/drive/1TY-qR5F00cMutFp9ocqm27it9PmSMor_?usp=sharing)
+
+
+
 
